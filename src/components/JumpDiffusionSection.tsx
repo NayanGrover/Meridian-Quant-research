@@ -46,7 +46,7 @@ export function JumpDiffusionSection({ result }: { result: AnalysisResult }) {
           </div>
           <div>
             <p className="text-xs" style={{ color: "var(--text-muted)" }}>Expected Jump Impact (%)</p>
-            <p className="font-semibold">{jd.expectedJumpImpact.toFixed(2)}%</p>
+            <p className="font-semibold">{(jd.expectedJumpImpact ?? 0).toFixed(2)}%</p>
           </div>
         </div>
 

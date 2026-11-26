@@ -458,6 +458,13 @@ export interface AnalysisResult {
   jumpIntensity: number;
   jumpMean: number;
   jumpVolatility: number;
+  expectedJumpImpact?: number
+  jumpSignificance?: {
+  statistic: number;
+  pValue: number;
+  [key: string]: any;
+  };
+  [key: string]: any;
   diffusionVol: number;
   kurtosis: number;
   skewness: number;
