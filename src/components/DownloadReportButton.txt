@@ -1,0 +1,45 @@
+"use client"; // Required in Next.js App Router for interactivity (onClick)
+
+import React, { useState } from "react";
+import { downloadReport } from "../lib/pdf-report";
+import type { AnalysisResult } from "../lib/types";
+
+interface Props {
+  result: AnalysisResult;
+}
+
+export function DownloadReportButton({ result }: Props) {
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  const handleDownload = async () => {
+    setIsGenerating(true);
+    try {
+      await downloadReport(result);
+    } catch (error) {
+      console.error("Failed to generate PDF:", error);
+      alert("Error generating report.");
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleDownload}
+      disabled={isGenerating}
+      style={{
+        marginTop: "16px",
+        marginBottom: "24px",
+        padding: "10px 16px",
+        backgroundColor: isGenerating ? "#94a3b8" : "#0f766e",
+        color: "white",
+        border: "none",
+        borderRadius: "6px",
+        cursor: isGenerating ? "not-allowed" : "pointer",
+        fontWeight: "bold",
+      }}
+    >
+      {isGenerating ? "Generating PDF..." : "⬇ Download Full Report"}
+    </button>
+  );
+}
